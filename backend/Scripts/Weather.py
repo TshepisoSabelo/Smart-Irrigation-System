@@ -37,24 +37,31 @@ def _get_coordinates(location:str):
 def get_daily_data(location) -> DataFrame:
 	latitude, longitude = _get_coordinates(location)
 	features = [
-		"relative_humidity_2m",
-		"wind_speed_10m",
-		"precipitation_probability",
-		"leaf_wetness_probability",
-		"weather_code",
-		"temperature_2m_max",
-		"temperature_2m_min",
-		"temperature_2m_mean",
-		"sunshine_duration",
-		"daylight_duration",
-		"rain_sum",
-		"precipitation_hours",
-		"et0_fao_evapotranspiration",
+		"visibility_max", 
+		"visibility_min", 
+		"pressure_msl_max", 
+		"vapour_pressure_deficit_max", 
+		"wet_bulb_temperature_2m_min", 
+		"wet_bulb_temperature_2m_max", 
+		"temperature_2m_mean", 
+		"weather_code", 
+		"temperature_2m_min", 
+		"rain_sum", 
+		"sunshine_duration", 
+		"precipitation_hours", 
+		"daylight_duration", 
+		"temperature_2m_max", 
+		"et0_fao_evapotranspiration", 
+		"leaf_wetness_probability_mean", 
+		"relative_humidity_2m_mean", 
+		"wind_speed_10m_mean"
 	]
 	params = {
 		"latitude": latitude,
 		"longitude": longitude,
 		"daily": features,
+		"past_days": 0,
+		"forecast_days": 1,
 		"timezone": "auto",
 	}
 
@@ -109,5 +116,3 @@ def get_daily_data(location) -> DataFrame:
 
 	daily_dataframe = pd.DataFrame(data = daily_data)
 	return daily_dataframe
-
-get_daily_data("Witbank")
