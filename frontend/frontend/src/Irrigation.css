@@ -1,0 +1,182 @@
+.irrigation-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-header-row h2 {
+  margin-bottom: 8px;
+}
+
+.header-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+.header-action .toggle-label {
+  font-size: 13px;
+}
+
+.irrigation-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+}
+
+.zone-panel,
+.schedule-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.zones-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zone-row {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg-card);
+}
+
+.zone-row--active {
+  border-color: var(--accent);
+}
+
+.zone-row .zone-name {
+  display: block;
+  font-weight: 700;
+}
+
+.zone-meta {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.zone-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.zone-control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zone-control-btn--start {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.zone-control-btn--stop {
+  background: var(--border);
+  color: var(--text-primary);
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.summary-label {
+  display: block;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.schedule-day {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.action-list {
+  display: grid;
+  gap: 12px;
+}
+
+.schedule-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .irrigation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-row,
+  .page-header-row {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .zone-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-header-row {
+    gap: 12px;
+  }
+
+  .zone-row {
+    padding: 14px;
+  }
+
+  .zone-actions {
+    justify-content: flex-start;
+  }
+}
