@@ -1,0 +1,174 @@
+.sensors-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sensors-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.sensors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sensor-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sensor-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  padding: 16px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sensor-row:hover {
+  border-color: var(--border-strong);
+  transform: translateX(1px);
+}
+
+.sensor-row--active {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(44, 74, 42, 0.06);
+}
+
+.sensor-row-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sensor-row-body {
+  flex: 1;
+}
+
+.sensor-row-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.sensor-row-name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sensor-row-val {
+  font-weight: 700;
+}
+
+.sensor-row-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.sensor-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail-hero {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.detail-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.detail-name {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.detail-zone,
+.detail-unit {
+  color: var(--text-muted);
+}
+
+.detail-value {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.detail-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.detail-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meta-label {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.detail-val {
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .sensors-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .sensors-page {
+    gap: 18px;
+  }
+
+  .sensor-row {
+    padding: 14px;
+  }
+
+  .detail-hero {
+    padding: 18px;
+  }
+
+  .detail-value {
+    font-size: 2.4rem;
+  }
+}
