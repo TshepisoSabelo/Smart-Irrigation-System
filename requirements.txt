@@ -1,0 +1,12 @@
+# Core Data Processing
+numpy
+pandas
+
+# Weather API and HTTP Utilities
+openmeteo-requests
+requests-cache
+retry-requests
+
+# Jupyter and Prototyping
+jupyter
+ipykernel
